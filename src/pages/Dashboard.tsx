@@ -34,9 +34,9 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-65px)] overflow-hidden bg-white" id="dashboard-layout">
+    <div className="flex h-[calc(100vh-65px)] overflow-hidden bg-[#0a0a0c]" id="dashboard-layout">
       {/* Sidebar: Note List */}
-      <div className="w-80 flex-shrink-0" id="sidebar">
+      <div className="w-80 flex-shrink-0 border-r border-slate-800" id="sidebar">
         <NoteList
           notes={notes}
           selectedNoteId={selectedNote?.id || null}
@@ -51,24 +51,24 @@ export default function Dashboard() {
         {selectedNote ? (
           <NoteEditor note={selectedNote} onUpdate={updateNote} />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center text-center p-8 bg-gray-50/30" id="empty-state">
+          <div className="flex h-full flex-col items-center justify-center text-center p-8 bg-slate-900/10" id="empty-state">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="space-y-6"
             >
-              <div className="mx-auto h-24 w-24 rounded-3xl bg-blue-50 flex items-center justify-center text-blue-500 shadow-sm border border-blue-100">
+              <div className="mx-auto h-24 w-24 rounded-3xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 shadow-xl border border-indigo-500/20">
                 <Coffee size={48} />
               </div>
               <div className="max-w-xs mx-auto">
-                <h2 className="text-2xl font-bold text-gray-900">Choose a note</h2>
-                <p className="mt-2 text-sm text-gray-500 leading-relaxed">
+                <h2 className="text-2xl font-bold text-white">Choose a note</h2>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">
                   Select a note from the sidebar or create a new one to start writing.
                 </p>
               </div>
               <button
                 onClick={handleCreate}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg hover:bg-blue-700 transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-500 transition-all active:scale-[0.98]"
               >
                 <Plus size={20} />
                 Create New Note

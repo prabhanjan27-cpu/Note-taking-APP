@@ -42,49 +42,49 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8" id="login-page">
+    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0c] px-4 py-12 sm:px-6 lg:px-8" id="login-page">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md space-y-8 rounded-3xl bg-white p-10 shadow-2xl"
+        className="w-full max-w-md space-y-8 rounded-3xl bg-slate-900/40 p-10 shadow-2xl border border-slate-800 backdrop-blur-sm"
       >
         <div className="text-center">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg mb-6">
+          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/20 mb-6">
             <BookOpen size={32} />
           </div>
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl font-extrabold text-white tracking-tight">
             {isRegistering ? 'Create your account' : 'Welcome back'}
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-slate-400">
             {isRegistering ? 'Start your journey with CloudNotes' : 'Sign in to access your notes'}
           </p>
         </div>
 
         <form className="mt-8 space-y-6" onSubmit={handleEmailAuth}>
           {error && (
-            <div className="rounded-xl bg-red-50 p-4 text-sm text-red-600 border border-red-100 animate-shake">
+            <div className="rounded-xl bg-red-500/10 p-4 text-sm text-red-400 border border-red-500/20 animate-shake">
               {error}
             </div>
           )}
 
           <div className="space-y-4 rounded-md shadow-xs">
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
               <input
                 type="email"
                 required
-                className="block w-full rounded-xl border border-gray-200 bg-gray-50 px-10 py-3 text-gray-900 focus:border-blue-500 focus:ring-blue-500 sm:text-sm outline-hidden transition-all"
+                className="block w-full rounded-xl border border-slate-700 bg-slate-800/50 px-10 py-3 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm outline-hidden transition-all"
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
               <input
                 type="password"
                 required
-                className="block w-full rounded-xl border border-gray-200 bg-gray-50 px-10 py-3 text-gray-900 focus:border-blue-500 focus:ring-blue-500 sm:text-sm outline-hidden transition-all"
+                className="block w-full rounded-xl border border-slate-700 bg-slate-800/50 px-10 py-3 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm outline-hidden transition-all"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -94,10 +94,10 @@ export default function Login() {
 
           <button
             type="submit"
-            className="group relative flex w-full justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white hover:bg-blue-700 focus:ring-4 focus:ring-blue-500 focus:ring-offset-2 transition-all active:scale-[0.98]"
+            className="group relative flex w-full justify-center rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-500 focus:ring-4 focus:ring-indigo-500 focus:ring-offset-2 transition-all active:scale-[0.98] shadow-lg shadow-indigo-600/20"
           >
             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
-              {isRegistering ? <UserPlus className="h-5 w-5 text-blue-500 group-hover:text-blue-400" /> : <LogIn className="h-5 w-5 text-blue-500 group-hover:text-blue-400" />}
+              {isRegistering ? <UserPlus className="h-5 w-5 text-indigo-300 group-hover:text-indigo-200" /> : <LogIn className="h-5 w-5 text-indigo-300 group-hover:text-indigo-200" />}
             </span>
             {isRegistering ? 'Create Account' : 'Sign In'}
           </button>
@@ -106,17 +106,17 @@ export default function Login() {
         <div className="mt-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200" />
+              <div className="w-full border-t border-slate-800" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="bg-white px-2 text-gray-500">Or continue with</span>
+              <span className="bg-[#0f172a] px-2 text-slate-500">Or continue with</span>
             </div>
           </div>
 
           <div className="mt-6 flex justify-center">
             <button
               onClick={handleGoogleSignIn}
-              className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 transition-all active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-3 text-sm font-semibold text-slate-200 shadow-sm hover:bg-slate-800 transition-all active:scale-[0.98]"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path
@@ -144,7 +144,7 @@ export default function Login() {
         <div className="text-center mt-8">
           <button
             onClick={() => setIsRegistering(!isRegistering)}
-            className="text-sm font-bold text-blue-600 hover:text-blue-500 transition-colors"
+            className="text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors"
           >
             {isRegistering ? 'Already have an account? Sign in' : "Don't have an account? Create one"}
           </button>

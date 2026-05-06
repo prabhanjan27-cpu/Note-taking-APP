@@ -38,15 +38,15 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
   }, [title, body, tagsInput]);
 
   return (
-    <div className="flex h-full flex-col bg-white overflow-hidden" id="editor-container">
+    <div className="flex h-full flex-col bg-[#0a0a0c] overflow-hidden" id="editor-container">
       {/* Editor Toolbar */}
-      <div className="flex items-center justify-between border-b px-6 py-4" id="editor-toolbar">
+      <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4 bg-slate-900/20" id="editor-toolbar">
         <div className="flex items-center gap-4">
-          <div className="flex rounded-lg bg-gray-100 p-1" id="view-mode-toggle">
+          <div className="flex rounded-lg bg-slate-800 p-1" id="view-mode-toggle">
             <button
               onClick={() => setViewMode('edit')}
-              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-all ${
-                viewMode === 'edit' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${
+                viewMode === 'edit' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:text-slate-200'
               }`}
               id="btn-mode-edit"
             >
@@ -55,8 +55,8 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
             </button>
             <button
               onClick={() => setViewMode('preview')}
-              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-all ${
-                viewMode === 'preview' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all ${
+                viewMode === 'preview' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:text-slate-200'
               }`}
               id="btn-mode-preview"
             >
@@ -71,7 +71,7 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2 text-xs text-gray-400 font-medium"
+                className="flex items-center gap-2 text-xs text-slate-500 font-bold uppercase tracking-widest"
               >
                 <Save size={12} className="animate-pulse" />
                 Saving...
@@ -91,22 +91,22 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Note Title"
-            className="w-full text-4xl font-bold placeholder-gray-200 outline-hidden border-none focus:ring-0"
+            className="w-full text-4xl font-black text-white placeholder-slate-800 outline-hidden border-none focus:ring-0 bg-transparent"
             id="editor-title"
           />
 
-          <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 pb-4" id="editor-tags">
-            <TagIcon size={16} className="text-gray-400" />
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-800/50 pb-4" id="editor-tags">
+            <TagIcon size={16} className="text-slate-600" />
             <input
               type="text"
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="Add tags (comma separated)..."
-              className="flex-1 text-sm text-gray-600 placeholder-gray-300 outline-hidden border-none focus:ring-0"
+              className="flex-1 text-sm text-slate-400 placeholder-slate-700 outline-hidden border-none focus:ring-0 bg-transparent font-medium"
               id="editor-tags-input"
             />
             {note.tags.map((tag, i) => (
-              <span key={i} className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-600 uppercase tracking-tighter">
+              <span key={i} className="flex items-center gap-1 rounded-full bg-indigo-500/10 px-2 py-1 text-[10px] font-bold text-indigo-400 uppercase tracking-widest border border-indigo-500/20">
                 {tag}
               </span>
             ))}
@@ -118,11 +118,11 @@ export default function NoteEditor({ note, onUpdate }: NoteEditorProps) {
                 value={body}
                 onChange={(e) => setBody(e.target.value.slice(0, 100000))}
                 placeholder="Start writing in markdown..."
-                className="w-full h-full min-h-[500px] resize-none text-lg text-gray-700 placeholder-gray-200 outline-hidden border-none focus:ring-0 font-mono leading-relaxed"
+                className="w-full h-full min-h-[500px] resize-none text-lg text-slate-300 placeholder-slate-800 outline-hidden border-none focus:ring-0 font-mono leading-relaxed bg-transparent"
                 id="editor-body"
               />
             ) : (
-              <div className="prose prose-blue max-w-none prose-headings:font-bold prose-p:text-gray-600 prose-pre:bg-gray-50 prose-pre:border prose-pre:rounded-xl" id="markdown-preview">
+              <div className="prose prose-invert prose-indigo max-w-none prose-headings:font-black prose-p:text-slate-400 prose-pre:bg-slate-900/50 prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-2xl" id="markdown-preview">
                 <Markdown>{body || '*No content yet.*'}</Markdown>
               </div>
             )}

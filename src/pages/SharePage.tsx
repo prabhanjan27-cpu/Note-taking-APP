@@ -54,22 +54,22 @@ export default function SharePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent shadow-sm" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0c]">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent shadow-lg shadow-indigo-500/20" />
       </div>
     );
   }
 
   if (error || !note) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center">
-        <div className="mb-6 rounded-2xl bg-red-50 p-4 text-red-500 shadow-sm border border-red-100">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0c] px-4 text-center">
+        <div className="mb-6 rounded-2xl bg-red-500/10 p-6 text-red-400 shadow-xl border border-red-500/20">
           <AlertCircle size={48} />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900">{error || 'Access Denied'}</h1>
-        <p className="mt-2 text-gray-500 max-w-sm mx-auto">This note is either private, deleted, or the share link has expired.</p>
-        <Link to="/" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg hover:bg-blue-700 transition-all">
-          <BookOpen size={18} />
+        <h1 className="text-3xl font-black text-white">{error || 'Access Denied'}</h1>
+        <p className="mt-4 text-slate-500 max-w-sm mx-auto font-medium">This note is either private, deleted, or the share link has expired.</p>
+        <Link to="/" className="mt-10 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-sm font-black text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-500 transition-all hover:scale-[1.02] active:scale-[0.98]">
+          <BookOpen size={20} />
           Go to CloudNotes
         </Link>
       </div>
@@ -77,40 +77,40 @@ export default function SharePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      <nav className="sticky top-0 z-10 border-b bg-white/80 backdrop-blur-md px-4 py-3 shadow-sm">
+    <div className="min-h-screen bg-[#0a0a0c] pb-20">
+      <nav className="sticky top-0 z-10 border-b border-slate-800 bg-slate-900/50 backdrop-blur-xl px-4 py-4 shadow-2xl">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-bold text-blue-600">
-            <BookOpen size={24} />
+          <Link to="/" className="flex items-center gap-2 font-black text-xl text-indigo-400 tracking-tight">
+            <BookOpen size={28} />
             <span>CloudNotes</span>
           </Link>
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1.5 rounded-full">
-            <Calendar size={14} />
+          <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 bg-slate-800 px-4 py-2 rounded-full uppercase tracking-[0.15em] border border-slate-700">
+            <Calendar size={14} className="text-indigo-400" />
             Shared until {note.shareExpiresAt ? note.shareExpiresAt.toLocaleDateString() : 'forever'}
           </div>
         </div>
       </nav>
 
-      <main className="mx-auto mt-12 max-w-4xl px-4 lg:px-0">
-        <article className="rounded-3xl bg-white p-8 shadow-xl border border-gray-100 sm:p-12">
-          <header className="mb-8 border-b border-gray-100 pb-8">
-            <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">{note.title}</h1>
-            <div className="mt-4 flex flex-wrap gap-2">
+      <main className="mx-auto mt-16 max-w-4xl px-4 lg:px-0">
+        <article className="rounded-[2.5rem] bg-slate-900/40 p-10 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] border border-slate-800 sm:p-16 backdrop-blur-sm">
+          <header className="mb-12 border-b border-slate-800/50 pb-12">
+            <h1 className="text-5xl font-black text-white tracking-tight leading-tight">{note.title}</h1>
+            <div className="mt-6 flex flex-wrap gap-3">
               {note.tags.map((tag, i) => (
-                <span key={i} className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-600 uppercase tracking-widest border border-blue-100">
+                <span key={i} className="rounded-full bg-indigo-500/10 px-3 py-1 text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] border border-indigo-500/20">
                   {tag}
                 </span>
               ))}
             </div>
           </header>
 
-          <div className="prose prose-blue max-w-none prose-headings:font-bold prose-pre:bg-gray-50 prose-pre:rounded-2xl prose-pre:border prose-pre:border-gray-100">
+          <div className="prose prose-invert prose-indigo max-w-none prose-headings:font-black prose-headings:tracking-tight prose-p:text-slate-400 prose-pre:bg-slate-950 prose-pre:rounded-3xl prose-pre:border prose-pre:border-slate-800 prose-p:leading-relaxed prose-li:text-slate-400">
             <Markdown>{note.body}</Markdown>
           </div>
         </article>
         
-        <div className="mt-12 text-center">
-          <p className="text-sm text-gray-400">Created with CloudNotes – The modern markdown notebook.</p>
+        <div className="mt-16 text-center">
+          <p className="text-sm font-bold text-slate-600 uppercase tracking-[0.3em]">Created with CloudNotes</p>
         </div>
       </main>
     </div>

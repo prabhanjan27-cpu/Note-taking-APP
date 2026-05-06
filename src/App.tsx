@@ -10,8 +10,8 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const [user, loading] = useAuthState(auth);
   
   if (loading) return (
-    <div className="flex h-screen items-center justify-center bg-gray-50">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+    <div className="flex h-screen items-center justify-center bg-[#0a0a0c]">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent" />
     </div>
   );
   
@@ -23,7 +23,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-white font-sans text-gray-900 antialiased">
+      <div className="min-h-screen bg-[#0a0a0c] font-sans text-slate-200 antialiased">
         <Routes>
           {/* Dashboard and Login show Navbar */}
           <Route

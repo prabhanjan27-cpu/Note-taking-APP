@@ -7,25 +7,25 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-[#0a0a0c] text-slate-100 selection:bg-indigo-500/30;
   }
 }
 
-/* Custom scrollbar for better feel */
+/* Custom scrollbar for premium dark feel */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0a0a0c;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-200 rounded-full;
+  @apply bg-slate-800 rounded-full border-2 border-[#0a0a0c];
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-300;
+  @apply bg-slate-700;
 }
 
 @keyframes shake {

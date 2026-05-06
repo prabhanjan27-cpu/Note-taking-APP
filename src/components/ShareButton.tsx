@@ -60,10 +60,10 @@ export default function ShareButton({ note, onUpdate }: ShareButtonProps) {
     <div className="relative" id="share-section">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+        className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition-all ${
           note.shared 
-            ? 'bg-green-50 text-green-600 hover:bg-green-100' 
-            : 'bg-blue-600 text-white hover:bg-blue-700'
+            ? 'bg-green-500/10 text-green-400 border border-green-500/20 hover:bg-green-500/20' 
+            : 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-600/20'
         }`}
         id="btn-share-toggle"
       >
@@ -75,26 +75,26 @@ export default function ShareButton({ note, onUpdate }: ShareButtonProps) {
         {isOpen && (
           <>
             <div 
-              className="fixed inset-0 z-40 bg-black/5 backdrop-blur-[2px]" 
+              className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" 
               onClick={() => setIsOpen(false)}
             />
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              className="absolute right-0 top-full mt-2 z-50 w-80 rounded-2xl border bg-white p-6 shadow-2xl"
+              className="absolute right-0 top-full mt-2 z-50 w-80 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl shadow-black/50"
               id="share-dropdown"
             >
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-gray-900">Share Publicly</h4>
-                    <p className="text-xs text-gray-500 mt-1">Anyone with the link can view this.</p>
+                    <h4 className="font-bold text-white">Share Publicly</h4>
+                    <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">Anyone with the link can view.</p>
                   </div>
                   <button
                     onClick={toggleSharing}
                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      note.shared ? 'bg-green-500' : 'bg-gray-200'
+                      note.shared ? 'bg-green-500' : 'bg-slate-700'
                     }`}
                   >
                     <span
@@ -112,7 +112,7 @@ export default function ShareButton({ note, onUpdate }: ShareButtonProps) {
                     className="space-y-4"
                   >
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                      <label className="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] flex items-center gap-2">
                         <Calendar size={12} />
                         Link Expiry
                       </label>
@@ -121,35 +121,35 @@ export default function ShareButton({ note, onUpdate }: ShareButtonProps) {
                           <button
                             key={days}
                             onClick={() => updateExpiry(days)}
-                            className={`rounded-lg py-1.5 text-xs font-medium border transition-all ${
+                            className={`rounded-lg py-1.5 text-xs font-bold border transition-all ${
                               isSelected(days)
-                                ? 'bg-blue-50 border-blue-200 text-blue-600'
-                                : 'border-gray-100 text-gray-500 hover:bg-gray-50'
+                                ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400'
+                                : 'border-slate-800 text-slate-500 hover:bg-slate-800'
                             }`}
                           >
                             {days}d
                           </button>
                         ))}
                       </div>
-                      <p className="text-[10px] text-gray-400 text-center">
+                      <p className="text-[10px] text-slate-600 text-center font-bold">
                         Expires on {format(expiryDate, 'MMM d, yyyy')}
                       </p>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                      <label className="text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] flex items-center gap-2">
                         Link
                       </label>
-                      <div className="flex items-center gap-2 rounded-xl bg-gray-50 p-2 pl-3 border border-gray-100">
+                      <div className="flex items-center gap-2 rounded-xl bg-slate-950 p-2 pl-3 border border-slate-800">
                         <input
                           type="text"
                           readOnly
                           value={shareUrl}
-                          className="flex-1 bg-transparent text-xs text-gray-500 outline-hidden truncate"
+                          className="flex-1 bg-transparent text-xs text-slate-400 outline-hidden truncate font-medium"
                         />
                         <button
                           onClick={handleCopy}
-                          className="rounded-lg bg-white p-1.5 text-gray-400 shadow-sm border hover:text-blue-600 transition-colors"
+                          className="rounded-lg bg-slate-800 p-1.5 text-slate-400 shadow-sm border border-slate-700 hover:text-indigo-400 hover:border-indigo-500/50 transition-colors"
                         >
                           {copied ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
                         </button>
